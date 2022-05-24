@@ -48,3 +48,4 @@ Now look at the file. The reads look pretty good!
 ```
 cp SRR6922399_1_fastqc* /pickett_shared/teaching/EPP531_May2022/raw_data/Solenopsis_invicta/fastqc/
 ```
+The `*` captures both the .zip file and the .html file.
