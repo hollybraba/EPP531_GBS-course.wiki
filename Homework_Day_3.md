@@ -63,7 +63,7 @@ Read accession | Total # of reads | # of reads mapped | Reads mapped
 ----|----|----|----
 SRR6922399 | 1091567 | 1080783 | 99.01206248 %
 
-
+[[Bonus Challenge]]
 
 
 
