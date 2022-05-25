@@ -6,10 +6,12 @@ cd /pickett_shared/teaching/EPP531_May2022/analyses/hbrabazo/hbrabazo-hw
 mkdir 2_bwa
 cd 2_bwa
 ```
+#### Link to reference genome
 The Solenopsis reference genome is available here:
 ```
 /pickett_shared/teaching/EPP531_May2022/raw_data/Solenopsis_invicta/genome
 ```
+#### Link to index files
 The genome needs to be indexed before we can align to it. I need to symbolically link to the genome file from my 2_bwa analysis directory.
 ```
 ln -s ../../../../raw_data/Solenopsis_invicta/genome/UNIL_Sinv_3.0.fasta .
@@ -19,16 +21,19 @@ spack load bwa
 bwa index UNIL_Sinv_3.0.fasta
 ```
 It actually looked like it was already indexed, so now I'll delete my own indexed files `rm UNIL_Sinv_3.0.fasta*` and just use the ones provided.  
+
 Make a directory to soft link to the original index files proved.  
 ```
 mkdir solenopsis_genome_index
 cd solenopsis_genome_index
 ln -s ../../../../../raw_data/Solenopsis_invicta/genome/UNIL_Sinv_3.0.fasta*
 ```
+#### Link to fastq file
 Soft link to the .fastq file from day 2 homework.
 ```
 ln -s ../1_fastqc_raw_data/SRR6922399_1.fastq .
 ```
+#### Run BWA
 Load SAMTools so that I can convert the BWA output from a SAM file to a BAM file.
 ```
 spack load samtools@1.9%gcc@8.4.1
@@ -43,6 +48,7 @@ SRR6922399_1.fastq \
 -@ 6 \
 -o SRR6922399_sorted.bam
 ```
+#### Generate stats with SAMtools
 After that runs, generate stats on the bam file with SAMtools.
 ```
 samtools flagstat SRR6922399_sorted.bam > SRR6922399_sorted.stats
@@ -58,7 +64,7 @@ echo $(cat SRR6922399_1.fastq | wc -l)/4 | bc
 Output `1091567`
 Divide the number provided by flagstat `1080783` by the total number of reads '1091567'. that will be your % mapped reads.  
 
-
+#### Final Results
 Read accession | Total # of reads | # of reads mapped | Reads mapped
 ----|----|----|----
 SRR6922399 | 1091567 | 1080783 | 99.01206248 %
