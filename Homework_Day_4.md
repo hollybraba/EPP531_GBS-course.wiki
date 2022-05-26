@@ -62,7 +62,7 @@ View alignment metrics with `less`. Quit less with `q`.
 ```
 less SRR6922399_Alignment_metrics.txt
 ```
-#### Calling variants
+### Calling variants
 Make a variant calling directory.
 ```
 mkdir 5_variant_calling
