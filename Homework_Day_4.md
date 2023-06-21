@@ -117,6 +117,7 @@ Split the SNPs and INDELs into different files for processing.
         -O SRR6922399_INDEL_raw.vcf
 ```
 Filter the SNPs and INDELs for quality. These parameters are default, as recommended by the Broad Institute. 
+https://gatk.broadinstitute.org/hc/en-us/articles/360035890471-Hard-filtering-germline-short-variants
 ```
 /pickett_centaur/software/gatk-4.2.6.1/gatk VariantFiltration \
         -R UNIL_Sinv_3.0.fasta \
