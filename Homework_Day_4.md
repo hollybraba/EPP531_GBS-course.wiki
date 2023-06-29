@@ -75,7 +75,8 @@ ln -s ../../../../raw_data/Solenopsis_invicta/genome/UNIL_Sinv_3.0.fasta
 ```
 The reference needs to be prepared for GATK.
 ```
-/pickett_centaur/software/gatk-4.2.6.1/gatk CreateSequenceDictionary -R UNIL_Sinv_3.0.fasta samtools faidx UNIL_Sinv_3.0.fasta
+/pickett_centaur/software/gatk-4.2.6.1/gatk CreateSequenceDictionary -R UNIL_Sinv_3.0.fasta  
+samtools faidx UNIL_Sinv_3.0.fasta
 ```
 Use `screen` to run this code because it can take a long time.
 ```
